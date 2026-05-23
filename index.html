@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pancasila Fun Adventure - Kelas 2</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600&family=Quicksand:wght@500;700&display=swap" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    
+    <style>
+        :root {
+            --p1: #FFD93D; /* Kuning Ceria */
+            --p2: #FF85A1; /* Pink Lucu */
+            --p3: #6BCB77; /* Hijau Segar */
+            --p4: #4D96FF; /* Biru Langit */
+            --p5: #FF6B6B; /* Merah Berani */
+            --bg-gradient: linear-gradient(135deg, #FFF5E4 0%, #FFCCF9 100%);
+        }
+
+        * { box-sizing: border-box; scroll-behavior: smooth; }
+
+        body {
+            font-family: 'Quicksand', sans-serif;
+            background: var(--bg-gradient);
+            margin: 0;
+            overflow-x: hidden;
+            color: #444;
+        }
+
+        h1, h2, h3 { font-family: 'Fredoka', sans-serif; }
+
+        /* --- ANIMASI BACKGROUND --- */
+        .bubble {
+            position: fixed; background: rgba(255, 255, 255, 0.4);
+            border-radius: 50%; pointer-events: none; z-index: -1;
+            animation: float-bubbles 10s infinite linear;
+        }
+
+        @keyframes float-bubbles {
+            0% { transform: translateY(100vh) scale(0); opacity: 0; }
+            50% { opacity: 1; }
+            100% { transform: translateY(-10vh) scale(1.5); opacity: 0; }
+        }
+
+        /* --- NAVIGASI PELANGI --- */
+        nav {
+            position: fixed; top: 15px; left: 50%; transform: translateX(-50%);
+            background: rgba(255, 255, 255, 0.9);
+            padding: 10px 25px; border-radius: 50px;
+            display: flex; gap: 15px; z-index: 1000;
+            box-shadow: 0 10px 30px rgba(255, 107, 107, 0.2);
+            border: 3px solid var(--p2);
+        }
+
+        nav a {
+            text-decoration: none; color: #777; font-weight: 800;
+            font-size: 0.8rem; padding: 10px 15px; border-radius: 25px;
+            transition: 0.3s; display: flex; align-items: center; gap: 5px;
+        }
+
+        nav a.active { background: var(--p2); color: white; transform: scale(1.1); }
+
+        /* --- TOMBOL MUSIK --- */
+        .music-btn {
+            position: fixed; bottom: 25px; right: 25px;
+            background: var(--p4); color: white; border: none;
+            width: 60px; height: 60px; border-radius: 50%;
+            font-size: 1.8rem; cursor: pointer; z-index: 1000;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+            border: 3px solid white; transition: 0.3s;
+            display: flex; justify-content: center; align-items: center;
+        }
+
+        .music-btn:hover { transform: scale(1.1) rotate(10deg); background: var(--p5); }
+        .music-btn.playing { animation: pulse 1.5s infinite alternate; }
+
+        @keyframes pulse {
+            from { box-shadow: 0 0 0 0 rgba(77, 150, 255, 0.7); }
+            to { box-shadow: 0 0 0 15px rgba(77, 150, 255, 0); }
+        }
+
+        /* --- HERO SECTION --- */
+        .hero {
+            height: 100vh; display: flex; flex-direction: column;
+            justify-content: center; align-items: center; text-align: center;
+            background: linear-gradient(to bottom, transparent, white);
+        }
+
+        .hero-img {
+            width: 200px; animation: bounce-hero 2s infinite alternate ease-in-out;
+            filter: drop-shadow(0 15px 15px rgba(0,0,0,0.1));
+        }
+
+        @keyframes bounce-hero {
+            from { transform: translateY(0) rotate(-5deg); }
+            to { transform: translateY(-30px) rotate(5deg); }
+        }
+
+        .btn-play {
+            background: var(--p5); color: white; padding: 20px 50px;
+            border-radius: 50px; font-size: 1.5rem; font-weight: bold;
+            border: none; cursor: pointer; margin-top: 20px;
+            box-shadow: 0 10px 0 #c0392b; transition: 0.2s;
+        }
+
+        .btn-play:active { transform: translateY(8px); box-shadow: 0 2px 0 #c0392b; }
+
+        /* --- ICE BREAKING --- */
+        .section-box { padding: 100px 20px; max-width: 1100px; margin: auto; }
+        .ice-break-container {
+            background: white; border-radius: 40px; padding: 40px;
+            text-align: center; border: 5px solid var(--p4);
+            box-shadow: 0 20px 0 var(--p4);
+        }
+
+        .wheel-display {
+            font-size: 2rem; font-weight: bold; color: var(--p5);
+            min-height: 80px; margin: 20px 0; padding: 20px;
+            background: #f0faff; border-radius: 20px; display: none;
+            border: 3px dashed var(--p4); animation: popIn 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        @keyframes popIn { from { transform: scale(0); } to { transform: scale(1); } }
+
+        /* --- MATERI SUPER COLOR --- */
+        .card-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 30px; }
+        .super-card {
+            background: white; border-radius: 40px; padding: 30px;
+            position: relative; overflow: hidden; transition: 0.4s;
+            border-bottom: 10px solid #ddd;
+        }
+
+        .super-card:hover { transform: translateY(-15px) rotate(2deg); }
+        .icon-box { font-size: 4rem; margin-bottom: 20px; animation: swing 3s infinite ease-in-out; }
+
+        @keyframes swing {
+            0%, 100% { transform: rotate(-10deg); }
+            50% { transform: rotate(10deg); }
+        }
+
+        /* --- KUIS GAME --- */
+        #quiz-box {
+            background: white; border-radius: 50px; padding: 40px;
+            border: 6px solid var(--p3); box-shadow: 0 25px 50px rgba(0,0,0,0.1);
+        }
+
+        .opt-btn {
+            width: 100%; padding: 20px; margin: 10px 0; border-radius: 25px;
+            border: 3px solid #eee; background: #fff; font-size: 1.2rem;
+            font-weight: bold; cursor: pointer; transition: 0.3s;
+        }
+
+        .opt-btn:hover { border-color: var(--p4); background: #f0faff; transform: translateX(10px); }
+        .correct { background: var(--p3) !important; color: white; border-color: #4da35a; }
+        .wrong { background: var(--p5) !important; color: white; border-color: #d63031; }
+
+        footer { text-align: center; padding: 50px; font-weight: bold; color: var(--p2); }
+
+    </style>
+</head>
+<body>
+
+    <audio id="bg-music" loop>
+        <source src="https://www.bensound.com/bensound-music/bensound-ukulele.mp3" type="audio/mpeg">
+        Browser Anda tidak mendukung elemen audio.
+    </audio>
+
+    <button class="music-btn" id="musicToggleBtn" onclick="toggleMusic()">
+        <i class="fas fa-volume-mute"></i>
+    </button>
+
+    <div id="bubble-container"></div>
+
+    <nav>
+        <a href="#hero" class="active"><i class="fas fa-star"></i> SERU</a>
+        <a href="#ice"><i class="fas fa-rocket"></i> GERAK</a>
+        <a href="#materi"><i class="fas fa-book"></i> ILMU</a>
+        <a href="#kuis"><i class="fas fa-gamepad"></i> MAIN</a>
+    </nav>
+
+    <section id="hero" class="hero">
+        <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/a/a2/National_emblem_of_Indonesia_Garuda_Pancasila.svg/1200px-National_emblem_of_Indonesia_Garuda_Pancasila.svg.png" class="hero-img">
+        <h1 style="font-size: 4rem; color: var(--p5); margin: 0;">DUNIA<br>PANCASILA</h1>
+        <p style="font-size: 1.5rem; font-weight: 600;">Belajar Asik untuk Kelas 2 SD!</p>
+        <button class="btn-play" onclick="location.href='#ice'">AYO JELAJAH! 🌈</button>
+    </section>
+
+    <section id="ice" class="section-box">
+        <div class="ice-break-container" data-aos="zoom-in-up">
+            <h2>🕺 Tantangan Kejutan!</h2>
+            <p>Klik tombol untuk melakukan gerakan seru!</p>
+            <div id="action-display" class="wheel-display"></div>
+            <button class="btn-play" onclick="randomAction()" style="background: var(--p4); box-shadow: 0 10px 0 #2980b9;">
+                PUTAR TANTANGAN 🎡
+            </button>
+        </div>
+    </section>
+
+    <section id="materi" class="section-box">
+        <h2 style="text-align: center; font-size: 2.5rem; color: var(--p5);" data-aos="fade-down">📖 Materi Keren Semester 2</h2>
+        <div class="card-grid">
+            <div class="super-card" data-aos="fade-up" style="border-color: var(--p1);">
+                <div class="icon-box">⭐</div>
+                <h3 style="color: #d4ac0d;">Sila 1: Hormat Agamaku</h3>
+                <p>Di sekolah, kita harus rukun meskipun teman kita punya cara berdoa yang berbeda.</p>
+                <div style="background: #fff9e6; padding: 10px; border-radius: 15px; font-size: 0.9rem;">
+                    <b>Contoh:</b> Tidak berisik saat teman sedang berdoa.
+                </div>
+            </div>
+
+            <div class="super-card" data-aos="fade-up" data-aos-delay="100" style="border-color: var(--p2);">
+                <div class="icon-box">⛓️</div>
+                <h3 style="color: var(--p2);">Sila 2: Sayang Temanku</h3>
+                <p>Kita harus jadi anak yang baik hati dan suka menolong teman yang sedang susah.</p>
+                <div style="background: #fff0f3; padding: 10px; border-radius: 15px; font-size: 0.9rem;">
+                    <b>Contoh:</b> Meminjamkan pensil jika teman tidak bawa.
+                </div>
+            </div>
+
+            <div class="super-card" data-aos="fade-up" data-aos-delay="200" style="border-color: var(--p3);">
+                <div class="icon-box">🌳</div>
+                <h3 style="color: #27ae60;">Sila 3: Sekolah Kompak</h3>
+                <p>Pekerjaan berat jadi ringan kalau dilakukan bersama-sama seperti semut!</p>
+                <div style="background: #e9f7ef; padding: 10px; border-radius: 15px; font-size: 0.9rem;">
+                    <b>Contoh:</b> Melakukan piket kelas bersama teman kelompok.
+                </div>
+            </div>
+
+            <div class="super-card" data-aos="fade-up" data-aos-delay="300" style="border-color: var(--p4);">
+                <div class="icon-box">🐂</div>
+                <h3 style="color: var(--p4);">Sila 4: Diskusi Hebat</h3>
+                <p>Kalau ada masalah, kita bicarakan baik-baik. Jangan berebut atau marah-marah ya!</p>
+                <div style="background: #ebf5fb; padding: 10px; border-radius: 15px; font-size: 0.9rem;">
+                    <b>Contoh:</b> Memilih permainan dengan cara diskusi kelompok.
+                </div>
+            </div>
+
+            <div class="super-card" data-aos="fade-up" data-aos-delay="400" style="border-color: var(--p5);">
+                <div class="icon-box">🌾</div>
+                <h3 style="color: var(--p5);">Sila 5: Anak yang Adil</h3>
+                <p>Berbagi harus adil dan jangan lupa untuk selalu rajin menabung untuk masa depan.</p>
+                <div style="background: #fdf2f2; padding: 10px; border-radius: 15px; font-size: 0.9rem;">
+                    <b>Contoh:</b> Antre dengan tertib saat mencuci tangan.
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="kuis" class="section-box">
+        <div id="quiz-box" data-aos="flip-down">
+            <h2 id="q-text" style="text-align: center; color: var(--p3);">Siap Main Kuis?</h2>
+            <div id="options-container">
+                <button class="btn-play" onclick="startQuiz()" style="width: 100%; background: var(--p3); box-shadow: 0 10px 0 #27ae60;">
+                    MULAI GAME KUIS! 🕹️
+                </button>
+            </div>
+            <h3 id="result-text" style="text-align: center; display: none;"></h3>
+        </div>
+    </section>
+
+    <footer>
+        <p>✨ Dibuat dengan Cinta untuk Anak Indonesia ✨</p>
+    </footer>
+
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.5.1/dist/confetti.browser.min.js"></script>
+    
+    <script>
+        AOS.init({ duration: 1000 });
+
+        // --- SISTEM MUSIK ---
+        const bgMusic = document.getElementById('bg-music');
+        const musicBtn = document.getElementById('musicToggleBtn');
+        let isMusicPlaying = false;
+
+        // Atur volume agar tidak terlalu keras untuk anak-anak
+        bgMusic.volume = 0.4; 
+
+        function toggleMusic() {
+            if (isMusicPlaying) {
+                bgMusic.pause();
+                musicBtn.innerHTML = '<i class="fas fa-volume-mute"></i>';
+                musicBtn.classList.remove('playing');
+                isMusicPlaying = false;
+            } else {
+                bgMusic.play();
+                musicBtn.innerHTML = '<i class="fas fa-volume-up"></i>';
+                musicBtn.classList.add('playing');
+                isMusicPlaying = true;
+            }
+        }
+
+        // Putar musik otomatis pada klik pertama (Bypass browser restriction)
+        document.body.addEventListener('click', function() {
+            if (!isMusicPlaying) {
+                bgMusic.play().then(() => {
+                    musicBtn.innerHTML = '<i class="fas fa-volume-up"></i>';
+                    musicBtn.classList.add('playing');
+                    isMusicPlaying = true;
+                }).catch((error) => {
+                    console.log("Autoplay dicegah oleh browser.");
+                });
+            }
+        }, { once: true });
+
+
+        // --- EFEK BUBBLES ---
+        function createBubbles() {
+            const container = document.getElementById('bubble-container');
+            for(let i = 0; i < 15; i++) {
+                const b = document.createElement('div');
+                b.className = 'bubble';
+                const size = Math.random() * 60 + 20 + 'px';
+                b.style.width = size;
+                b.style.height = size;
+                b.style.left = Math.random() * 100 + 'vw';
+                b.style.animationDuration = Math.random() * 5 + 5 + 's';
+                b.style.animationDelay = Math.random() * 5 + 's';
+                container.appendChild(b);
+            }
+        }
+        createBubbles();
+
+        // --- ICE BREAKING ---
+        const challenges = [
+            "Tepuk tangan 5 kali! 👏",
+            "Putar badan 1 kali! 🌀",
+            "Sebutkan Sila ke-1! ⭐",
+            "Lompat setinggi mungkin! 🚀",
+            "Tos dengan teman sebelah! 🤝",
+            "Tirukan suara burung Garuda! 🦅"
+        ];
+
+        function randomAction() {
+            const display = document.getElementById('action-display');
+            display.style.display = 'block';
+            display.innerText = "Sedang Memilih...";
+            
+            setTimeout(() => {
+                const choice = challenges[Math.floor(Math.random() * challenges.length)];
+                display.innerText = choice;
+                confetti({ particleCount: 50, spread: 60 });
+            }, 800);
+        }
+
+        // --- KUIS GAME ---
+        const questions = [
+            { q: "Sila pertama mengajarkan kita untuk...?", o: ["Berdoa", "Berantem", "Tidur"], a: 0 },
+            { q: "Membantu teman yang jatuh adalah sila ke-?", o: ["1", "2", "3"], a: 1 },
+            { q: "Simbol sila ke-3 adalah pohon...?", o: ["Kelapa", "Beringin", "Mangga"], a: 1 },
+            { q: "Sila ke-4 dilambangkan dengan kepala...?", o: ["Banteng", "Kucing", "Singa"], a: 0 },
+            { q: "Menabung uang jajan adalah contoh sila ke-?", o: ["2", "4", "5"], a: 2 },
+            { q: "Musyawarah dilakukan agar mencapai...?", o: ["Keributan", "Mufakat", "Kalah"], a: 1 },
+            { q: "Antre di kantin adalah sikap yang...?", o: ["Buruk", "Adil", "Lambat"], a: 1 },
+            { q: "Warna bintang pada sila ke-1 adalah...?", o: ["Emas", "Merah", "Hijau"], a: 0 },
+            { q: "Kita harus cinta tanah air Indonesia, sila ke-?", o: ["2", "3", "5"], a: 1 },
+            { q: "Sila ke-5 lambangnya Padi dan...?", o: ["Kapas", "Bunga", "Rumput"], a: 0 }
+        ];
+
+        let currentIdx = 0;
+        let score = 0;
+
+        function startQuiz() {
+            currentIdx = 0; score = 0;
+            document.getElementById('result-text').style.display = 'none';
+            loadQuestion();
+        }
+
+        function loadQuestion() {
+            const q = questions[currentIdx];
+            document.getElementById('q-text').innerText = `${currentIdx+1}. ${q.q}`;
+            const container = document.getElementById('options-container');
+            container.innerHTML = '';
+            
+            q.o.forEach((opt, i) => {
+                const btn = document.createElement('button');
+                btn.className = 'opt-btn';
+                btn.innerText = opt;
+                btn.onclick = () => checkAnswer(i, btn);
+                container.appendChild(btn);
+            });
+        }
+
+        function checkAnswer(idx, btn) {
+            const all = document.querySelectorAll('.opt-btn');
+            all.forEach(b => b.style.pointerEvents = 'none');
+
+            if(idx === questions[currentIdx].a) {
+                btn.classList.add('correct');
+                score += 10;
+            } else {
+                btn.classList.add('wrong');
+                all[questions[currentIdx].a].classList.add('correct');
+            }
+
+            setTimeout(() => {
+                currentIdx++;
+                if(currentIdx < questions.length) loadQuestion();
+                else finishQuiz();
+            }, 1200);
+        }
+
+        function finishQuiz() {
+            document.getElementById('q-text').innerText = "🏆 SKOR AKHIR 🏆";
+            document.getElementById('options-container').innerHTML = `
+                <h1 style="font-size: 4rem; color: var(--p3);">${score}</h1>
+                <button class="btn-play" onclick="startQuiz()" style="width:100%">MAIN LAGI 🔄</button>
+            `;
+            confetti({ particleCount: 200, spread: 90, origin: { y: 0.6 } });
+        }
+    </script>
+</body>
+</html>
